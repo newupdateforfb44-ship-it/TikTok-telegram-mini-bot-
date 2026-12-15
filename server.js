@@ -27,18 +27,18 @@ app.listen(PORT, () => {
 // ---------- Telegram bot ----------
 const bot = new Telegraf(BOT_TOKEN);
 
-const openTikTokKeyboard = Markup.inlineKeyboard([
-  Markup.button.webApp('OPEN TIKTOK', WEBAPP_URL),
+const openAppsKeyboard = Markup.inlineKeyboard([
+  Markup.button.webApp('OPEN APPS', WEBAPP_URL),
 ]);
 
 const WELCOME = [
-  '<b>Welcome to TikTok in Telegram</b>',
+  '<b>Welcome to Social Apps in Telegram</b>',
   '',
-  'Tap <b>OPEN TIKTOK</b> below to launch the official TikTok website inside Telegram.',
+  'Tap <b>OPEN APPS</b> below to choose TikTok, Facebook, Instagram, X or Threads.',
   '',
-  '• Browse TikTok directly in the app',
-  '• Sign up or log in on TikTok\'s own site (this bot never sees your password)',
-  '• If the page does not load, use the "Open in browser" button inside the app',
+  '• Each site opens on its official website',
+  '• Log in on the site itself (this bot never sees your password)',
+  '• If a site does not load, use its "Browser" button in the app',
   '',
   'Type /help for more information.',
 ].join('\n');
@@ -46,18 +46,18 @@ const WELCOME = [
 const HELP = [
   '<b>Help</b>',
   '',
-  '/start – Show the welcome message and the OPEN TIKTOK button',
+  '/start – Show the welcome message and the OPEN APPS button',
   '/help – Show this help message',
   '',
   '<b>Troubleshooting</b>',
-  '• If TikTok shows a blank or blocked page, tap "Open in browser" in the app.',
-  '• Features that need a normal browser (some logins, verification, downloads) may only work in the external browser.',
-  '• Some TikTok features may not work inside Telegram at all.',
+  '• If a site shows a blank or blocked page, tap its "Browser" button.',
+  '• Login may need the browser or the site\'s own app.',
+  '• Some features may not work inside Telegram at all.',
 ].join('\n');
 
 bot.start(async (ctx) => {
   try {
-    await ctx.replyWithHTML(WELCOME, openTikTokKeyboard);
+    await ctx.replyWithHTML(WELCOME, openAppsKeyboard);
   } catch (err) {
     console.error('/start failed:', err);
   }
@@ -65,7 +65,7 @@ bot.start(async (ctx) => {
 
 bot.help(async (ctx) => {
   try {
-    await ctx.replyWithHTML(HELP, openTikTokKeyboard);
+    await ctx.replyWithHTML(HELP, openAppsKeyboard);
   } catch (err) {
     console.error('/help failed:', err);
   }
@@ -74,7 +74,7 @@ bot.help(async (ctx) => {
 // Any other text gets a friendly pointer instead of silence
 bot.on('message', async (ctx) => {
   try {
-    await ctx.reply('Tap /start to open TikTok, or /help for instructions.');
+    await ctx.reply('Tap /start to open the apps, or /help for instructions.');
   } catch (err) {
     console.error('message handler failed:', err);
   }
