@@ -2,6 +2,7 @@
 
 :root {
   --bg: #000000;
+  --card: #121212;
   --text: #ffffff;
   --muted: #9aa0a6;
   --cyan: #25f4ee;
@@ -22,7 +23,7 @@ body {
   justify-content: center;
   min-height: 100vh;
   min-height: 100dvh;
-  padding: env(safe-area-inset-top) 20px env(safe-area-inset-bottom);
+  padding: 24px 16px env(safe-area-inset-bottom);
 }
 
 .container {
@@ -34,22 +35,43 @@ body {
   gap: 14px;
 }
 
-.logo {
-  width: 72px;
-  height: 72px;
-  margin: 0 auto 4px;
-}
-
 h1 { font-size: 28px; font-weight: 700; }
 
 .subtitle { color: var(--muted); font-size: 15px; }
 
-.btn {
-  width: 100%;
-  padding: 14px 16px;
-  border: none;
-  border-radius: 10px;
+.sites {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--card);
+  border: 1px solid #222;
+  border-radius: 12px;
+}
+
+.card-title {
   font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn {
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   transition: opacity 0.15s ease;
@@ -57,10 +79,12 @@ h1 { font-size: 28px; font-weight: 700; }
 
 .btn:active { opacity: 0.8; }
 
+.btn.small { padding: 8px 12px; }
+
 .btn.primary {
   background: var(--red);
   color: var(--text);
-  box-shadow: -3px 0 0 var(--cyan);
+  box-shadow: -2px 0 0 var(--cyan);
 }
 
 .btn.secondary {
